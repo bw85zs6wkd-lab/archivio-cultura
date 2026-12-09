@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il Mio Archivio — Musica, Cinema, Fumetti, Videogiochi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-flex">
+      <div>
+        <h1>IL MIO ARCHIVIO</h1>
+        <p class="subtitle">Appunti, recensioni e consigli su ciò che ascolto, guardo, leggo e gioco.</p>
+      </div>
+      <button id="theme-toggle" class="theme-btn" aria-label="Cambia tema">Tema Scuro</button>
+    </div>
+  </header>
+
+  <!-- Barra interattiva per dividere gli scompartimenti -->
+  <nav class="filter-bar">
+    <div class="container filter-flex">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="tutti">Tutti</button>
+        <button class="filter-btn" data-filter="musica">Musica</button>
+        <button class="filter-btn" data-filter="cinema">Cinema</button>
+        <button class="filter-btn" data-filter="fumetti">Fumetti</button>
+        <button class="filter-btn" data-filter="videogiochi">Videogiochi</button>
+      </div>
+      <span id="counter" class="counter">4 contenuti</span>
+    </div>
+  </nav>
+
+  <!-- Griglia dei contenuti -->
+  <main class="container">
+    <section class="cards-grid" id="cards-grid">
+
+      <!-- SCHEDA 1: MUSICA -->
+      <article class="card" data-category="musica">
+        <div class="card-top">
+          <span class="badge musica">Musica</span>
+          <span class="year">2024</span>
+        </div>
+        <h3>Titolo dell'Album</h3>
+        <p class="meta">Nome Artista • Genere</p>
+        <p class="excerpt">Breve introduzione che appare nella griglia principale: perché questo disco merita un ascolto attento.</p>
+        <button class="open-btn">Apri scheda →</button>
+
+        <div class="full-details" hidden>
+          <p>Qui puoi scrivere la tua analisi completa dell'album, le sensazioni al primo ascolto e il contesto in cui è uscito.</p>
+          <ul>
+            <li><strong>Tracce chiave:</strong> Traccia 01, Traccia 04, Traccia 09</li>
+            <li><strong>Atmosfera:</strong> Notturna, energica</li>
+            <li><strong>Voto personale:</strong> 8.5 / 10</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- SCHEDA 2: CINEMA -->
+      <article class="card" data-category="cinema">
+        <div class="card-top">
+          <span class="badge cinema">Cinema</span>
+          <span class="year">2023</span>
+        </div>
+        <h3>Titolo del Film</h3>
+        <p class="meta">Regia di Nome Regista • Durata</p>
+        <p class="excerpt">Due righe dirette sulla regia, sulla fotografia o sul motivo per cui questo film ti è rimasto impresso.</p>
+        <button class="open-btn">Apri scheda →</button>
+
+        <div class="full-details" hidden>
+          <p>Approfondimento senza spoiler (o con avviso): analisi della messa in scena, della colonna sonora e dei temi principali.</p>
+          <ul>
+            <li><strong>Scena migliore:</strong> Il piano sequenza centrale</li>
+            <li><strong>Consigliato a chi ama:</strong> Thriller psicologici e ritmi lenti</li>
+            <li><strong>Voto personale:</strong> 9 / 10</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- SCHEDA 3: FUMETTI -->
+      <article class="card" data-category="fumetti">
+        <div class="card-top">
+          <span class="badge fumetti">Fumetti</span>
+          <span class="year">Serie completa</span>
+        </div>
+        <h3>Titolo del Fumetto / Manga</h3>
+        <p class="meta">Autore • Editore</p>
+        <p class="excerpt">Un commento sintetico sullo stile di disegno e sull'impatto emotivo della storia.</p>
+        <button class="open-btn">Apri scheda →</button>
+
+        <div class="full-details" hidden>
+          <p>Riflessione sui personaggi, sul tratto grafico dell'autore e sul perché questa lettura si distingue dalle altre.</p>
+          <ul>
+            <li><strong>Volumi:</strong> 13 volumi</li>
+            <li><strong>Punto di forza:</strong> Scrittura dei dialoghi e regia delle tavole</li>
+            <li><strong>Voto personale:</strong> 9.5 / 10</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- SCHEDA 4: VIDEOGIOCHI -->
+      <article class="card" data-category="videogiochi">
+        <div class="card-top">
+          <span class="badge videogiochi">Videogiochi</span>
+          <span class="year">PS5 / PC</span>
+        </div>
+        <h3>Titolo del Videogioco</h3>
+        <p class="meta">Studio di sviluppo • Genere</p>
+        <p class="excerpt">Impressioni sul gameplay, sul level design e su cosa rende divertente o memorabile questa esperienza.</p>
+        <button class="open-btn">Apri scheda →</button>
+
+        <div class="full-details" hidden>
+          <p>Analisi delle meccaniche di gioco, della direzione artistica e del livello di sfida generale.</p>
+          <ul>
+            <li><strong>Ore giocate:</strong> ~45 ore</li>
+            <li><strong>Punto di forza:</strong> Sistema di combattimento e colonna sonora</li>
+            <li><strong>Voto personale:</strong> 8.5 / 10</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Finestra interattiva (Modal) per leggere la scheda completa -->
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button id="close-modal" class="close-btn" aria-label="Chiudi">✕</button>
+      <div id="modal-badge"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-meta" class="meta"></p>
+      <hr>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 — Creato da zero • Seguimi anche sui social</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
